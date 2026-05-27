@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cây Gia Phả Mini</title>
+    <style>
+        /* Khởi tạo trang */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+        
+        /* Định dạng cấu trúc Cây */
+        .tree ul {
+            padding-top: 20px; 
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+        .tree li {
+            float: left; 
+            text-align: center;
+            list-style-type: none;
+            position: relative;
+            padding: 20px 5px 0 5px;
+            transition: all 0.5s;
+        }
+
+        /* Vẽ các đường kẻ ngang và dọc bằng Pseudo-elements */
+        .tree li::before, .tree li::after {
+            content: '';
+            position: absolute; top: 0; right: 50%;
+            border-top: 2px solid #ccc;
+            width: 50%; height: 20px;
+        }
+        .tree li::after {
+            right: auto; left: 50%;
+            border-left: 2px solid #ccc;
+        }
+
+        /* Xóa đường kẻ ở các node rìa để cây gọn gàng */
+        .tree li:only-child::after, .tree li:only-child::before {
+            display: none;
+        }
+        .tree li:only-child { padding-top: 0; }
+        .tree li:first-child::before, .tree li:last-child::after {
+            border: 0 none;
+        }
+        .tree li:last-child::before {
+            border-right: 2px solid #ccc;
+            border-radius: 0 5px 0 0;
+        }
+        .tree li:first-child::after {
+            border-radius: 5px 0 0 0;
+        }
+
+        /* Đường kẻ dọc từ node cha xuống node con */
+        .tree ul ul::before {
+            content: '';
+            position: absolute; top: 0; left: 50%;
+            border-left: 2px solid #ccc;
+            width: 0; height: 20px;
+        }
+
+        /* Định dạng hiển thị của từng thành viên (Node) */
+        .tree a {
+            border: 2px solid #ccc;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            display: inline-block;
+            border-radius: 8px;
+            background-color: white;
+            transition: all 0.3s;
+        }
+
+        /* Hiệu ứng khi di chuột (Hover) */
+        .tree li a:hover, .tree li a:hover+ul li a {
+            background: #d1e7dd; 
+            color: #0f5132; 
+            border: 2px solid #badbcc;
+        }
+        .tree li a:hover+ul li::after, 
+        .tree li a:hover+ul li::before, 
+        .tree li a:hover+ul::before, 
+        .tree li a:hover+ul ul::before {
+            border-color: #badbcc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tree">
+        <ul>
+            <li>
+                <a href="#">Ông Bà Nội (Thế hệ 1)</a>
+                <ul>
+                    <li>
+                        <a href="#">Bác Cả (Thế hệ 2)</a>
+                        <ul>
+                            <li><a href="#">Anh Họ</a></li>
+                            <li><a href="#">Chị Họ</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">Bố Mẹ (Thế hệ 2)</a>
+                        <ul>
+                            <li><a href="#">Bạn (Thế hệ 3)</a></li>
+                            <li><a href="#">Em Gái (Thế hệ 3)</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">Chú Út (Thế hệ 2)</a>
+                        <ul>
+                            <li><a href="#">Em Họ</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+</body>
+</html>
